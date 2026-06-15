@@ -1,26 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --font-cinzel: "Cinzel", serif;
+  --font-outfit: "Outfit", sans-serif;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #c5a028;
+  --color-gold-600: #a67c1e;
+  
+  --color-gryffindor-red: #740001;
+  --color-gryffindor-gold: #ae0001;
+  
+  --color-slytherin-green: #1a472a;
+  --color-slytherin-silver: #5d5d5d;
+  
+  --color-ravenclaw-blue: #0e1a40;
+  --color-ravenclaw-bronze: #222f5b;
+  
+  --color-hufflepuff-yellow: #ecb939;
+  --color-hufflepuff-black: #372e29;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0d0b09;
+  --foreground: #f4eae1;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-outfit), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
+  50% { transform: translateY(-15px) rotate(1deg); opacity: 0.5; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) translateX(-50%); opacity: 0.8; filter: drop-shadow(0 0 4px rgba(255,165,0,0.5)); }
+  50% { transform: scale(1.1) translateX(-50%); opacity: 1; filter: drop-shadow(0 0 10px rgba(255,140,0,0.8)); }
+}
+
+@keyframes magic-pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(212, 175, 55, 0.5); }
+}
+
+@keyframes float-candle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.candle-container {
+  position: absolute;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.candle {
+  width: 6px;
+  height: 45px;
+  background: linear-gradient(to bottom, rgba(234, 234, 234, 0.4), rgba(192, 192, 192, 0.1));
+  border-radius: 3px;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.candle::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 6px;
+  background: radial-gradient(circle, #ffaa00, #ff3300);
+  border-radius: 50% 50% 20% 20%;
+  animation: flicker 0.3s infinite alternate;
+}
+
+/* Magic styles */
+.magic-border-gold {
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+.magic-border-gold:hover {
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+}
+
+.magic-glow {
+  animation: magic-pulse 3s infinite;
+}
+
+.magic-font-cinzel {
+  font-family: var(--font-cinzel), serif;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(30, 20, 10, 0.1);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+/* Spark animations for sending message */
+@keyframes spark {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.spark-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 10%, #d4af37 50%, transparent 100%);
+  animation: spark 0.6s ease-out forwards;
+  pointer-events: none;
 }
